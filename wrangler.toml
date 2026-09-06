@@ -1,0 +1,7 @@
+name = "link-relay"
+main = "worker.js"
+compatibility_date = "2024-01-01"
+
+# برای محافظت لینک، توکن دلخواه ست کن (اختیاری):
+# [vars]
+# TOKEN = "یک-رشته-سری-دلخواه"

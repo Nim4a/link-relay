@@ -1,0 +1,4 @@
+.wrangler/
+*.log
+.env
+node_modules/
