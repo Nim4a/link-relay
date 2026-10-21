@@ -23,6 +23,27 @@ Cloudflare Worker that **aggregates multiple proxy subscription links into one**
 
 Supported protocols: **vmess** (both base64-JSON and URI-style), **vless**, **trojan**, **ss** (SIP002 + legacy).
 
+## How it works
+
+```
+ client ──GET /feed?src=A,B&fp=chrome&limit=50──►  Worker
+                                                    │
+                       fetch A, B in parallel ──────┤
+                                                    ▼
+                                          parse (vmess / vless /
+                                          trojan / ss)
+                                                    │
+                                        dedupe + filter + sort
+                                                    │
+                                     bulk-edit every config
+                                     (address, sni, fp, ...)
+                                                    │
+                                                    ▼
+                                    base64 or raw ──► client
+```
+
+The Worker is stateless: it fetches, transforms and returns on every request. Nothing is stored.
+
 ## Deploy
 
 ```bash
