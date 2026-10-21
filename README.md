@@ -23,6 +23,12 @@ Cloudflare Worker that **aggregates multiple proxy subscription links into one**
 
 Supported protocols: **vmess** (both base64-JSON and URI-style), **vless**, **trojan**, **ss** (SIP002 + legacy).
 
+<p align="center">
+  <img src="docs/ui.png" alt="link-relay UI: input subscriptions, bulk-edit fields, filters and the generated link" width="840">
+</p>
+
+> The UI ships in Persian; every parameter below is the same one you can set by URL.
+
 ## How it works
 
 ```
